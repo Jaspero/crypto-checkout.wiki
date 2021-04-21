@@ -17,6 +17,7 @@ core.open(config: JpCryptoConfig): CryptoCheckout
 
 This method is used for creating the [`crypto-checkout`](https://github.com/Jaspero/crypto-checkout/blob/master/src/elements/crypto-checkout.ts) element. 
 
+### Config
 |Property|Type|Required|Description|
 |----|----|----|----|
 |value|number|true|The required amount in USD|
@@ -27,3 +28,28 @@ This method is used for creating the [`crypto-checkout`](https://github.com/Jasp
 |instructionsTemplate|string|false|An HTML string that's shown at the top of the payment page|
 |paidTemplate|string|false|An HTML string that's shown after payment|
 |closeOnEscape|boolean|false|Should hitting the escape key close the dialog (only relevant in dialog mode)|
+|waitForConfirmation|boolean|false|When true the `confirmPayment` method on the `CryptoService` is invoked when "Confirm Payment" is clicked|
+
+## Elements
+
+### [`crypto-trigger`](https://github.com/Jaspero/crypto-checkout/blob/master/src/elements/crypto-trigger.ts)
+
+A `crypto-checkout` element can be created through `core.open` or with the `crypto-trigger` element.
+
+```html
+<crypto-trigger value="1">
+  Pay (trigger element)
+  <template slot="intro">
+    <p>Intro segment.</p>
+  </template>
+  <template slot="paid">
+    <p>Paid segment.</p>
+  </template>
+</crypto-trigger>
+```
+
+This is esentially a `pay now` button. Clicking it creates the `crypto-checkout` in a dialog, `value`, `message`, `coin`, `waitForConfirmation` and `closeOnEscape` are available as attributes.
+
+### [`crypto-checkout`](https://github.com/Jaspero/crypto-checkout/blob/master/src/elements/crypto-checkout.ts)
+
+This is the main element and even though it could be used directly it's recommended to use either `core.open` or `crypto-trigger` for creating it.
