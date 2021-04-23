@@ -3,19 +3,38 @@
 Bootstraping of the library is done through the [`init`](https://github.com/Jaspero/crypto-checkout/blob/master/src/core.ts) method.
 
 ```ts
-init(coins: Coin[], service?: CryptoService): JpCrypto
+init(coins: Coin[], service?: CryptoService, translations?: {[key: string]: string}): JpCrypto
 ```
 
 - `coins` - Here is where you would define the coins you want to make available for checkout. 
 The library ships with [`btc`](https://github.com/Jaspero/crypto-checkout/blob/master/src/coins/btc.ts), [`bsv`](https://github.com/Jaspero/crypto-checkout/blob/master/src/coins/bsv.ts), [`bch`](https://github.com/Jaspero/crypto-checkout/blob/master/src/coins/bch.ts), [`eth`](https://github.com/Jaspero/crypto-checkout/blob/master/src/coins/eth.ts), [`ltc`](https://github.com/Jaspero/crypto-checkout/blob/master/src/coins/ltc.ts) and [`xmr`](https://github.com/Jaspero/crypto-checkout/blob/master/src/coins/xmr.ts).
 To use a different coin you would need to extend the [`Coin`](https://github.com/Jaspero/crypto-checkout/blob/master/src/types/coin.class.ts) class.
 - `service` - This is the service that will be used for retrieving the rate and optionally verifying payment. Crypto Checkout includes the [`CoincapService`](https://github.com/Jaspero/crypto-checkout/blob/master/src/services/coincap.service.ts) and uses it by default. [CoinCap](https://docs.coincap.io/#9d1f0874-aa46-420c-9091-8bf9859c0743) is a great open source API, but you can use your own service by extending the [`CryptoService`](https://github.com/Jaspero/crypto-checkout/blob/master/src/types/crypto.service.ts).
+- `translations` - Used for implementing localization. Defaults to english.
 
 ```ts
 core.open(config: JpCryptoConfig): CryptoCheckout
 ```
 
 This method is used for creating the [`crypto-checkout`](https://github.com/Jaspero/crypto-checkout/blob/master/src/elements/crypto-checkout.ts) element. 
+
+### Translations
+
+|Key|Default|
+|----|----|
+|CURRENCY|Currency|
+|SELECT_CURRENCY|Select one crypto currency|
+|ERROR|Error|
+|TIME_LEFT|Time left to finish payment|
+|AMOUNT_TO_PAY|Amount to pay|
+|WALLET_ADDRESS|Payment address|
+|BACK|Back|
+|CONFIRM|Confirm Payment|
+|TIME_OUT|Time's up|
+|TIME_OUT_DESCRIPTION|Timeout elapsed for this order.|
+|UPDATE_RATE|Update Rate|
+|CHANGE_SELECTION|Select Different Coin|
+|CLOSE_DIALOG|Close dialog|
 
 ### Config
 |Property|Type|Required|Description|
